@@ -1,0 +1,12 @@
+Library/
+Temp/
+Logs/
+UserSettings/
+MemoryCaptures/
+obj/
+Build/
+Builds/
+*.csproj
+*.sln
+*.userprefs
+sysinfo.txt
