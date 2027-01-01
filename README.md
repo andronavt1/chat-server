@@ -47,6 +47,22 @@ python3 -m http.server 8080 --bind 0.0.0.0
 **Leonida → ▶ Собрать демо-сцену (GTA 6 Fan)** и нажми Play.
 Подробности и архитектура скриптов: [`UnityProject/README.md`](UnityProject/README.md).
 
+## 🧍 3D-модель человека (GLB + Blender)
+
+Детальная модель персонажа в одежде, собранная в **Blender 4.2** процедурным скриптом
+с рендером-превью в Cycles:
+
+- [`models/human_clothed.glb`](models/human_clothed.glb) — готовая модель (glTF Binary, 1.4 MB):
+  рост 1.78 м, 66k треугольников, 104 меша, 23 PBR-материала, UV-развёртки есть,
+  внешних текстур нет — открывается в Blender/Unity/Unreal/Three.js и любом GLB-вьюере.
+- [`models/human_clothed.blend`](models/human_clothed.blend) — исходник Blender, можно крутить/перекрашивать.
+- [`models/preview_front.png`](models/preview_front.png) / [`models/preview_3q.png`](models/preview_3q.png) — рендеры.
+- [`tools/build_human_blender.py`](tools/build_human_blender.py) — генератор модели
+  (лофты торса, конечности-трубки по Catmull-Rom, голова с челюстью и скулами, раскрытая
+  куртка с подкладкой, джинсы, ремень, сумка через плечо, часы, волосы прядями, лицо с глазами/бровями).
+  Пересборка: `pip install bpy==4.2.0` в venv → `python tools/build_human_blender.py`
+  (на обычном Blender проще открыть .blend; на Linux для `bpy` нужны X11-библиотеки).
+
 ## 📁 Структура
 
 ```
@@ -56,6 +72,8 @@ UnityProject/
   Assets/Editor/            ← сборщик сцены одной кнопкой
   README.md                 ← инструкция по Unity
 server.py                   ← исходный чат-сервер (WebSocket, без изменений)
+models/                     ← GLB-модель человека + .blend + превью-рендеры
+tools/build_human_blender.py← генератор 3D-модели в Blender (bpy)
 ```
 
 Web- и Unity-версии — два варианта одной игры: веб-версия играется сразу в браузере,
