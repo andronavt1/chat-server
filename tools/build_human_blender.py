@@ -461,12 +461,12 @@ def build_human():
     finish("FlyStitch", b, stitch)
 
     # ---- belt + buckle + loops ----
-    b = Builder(); elliptical_torus(b, 1.098, 0.140, 0.105, 0, 0.003, 0.017, nu=52, nv=14)
+    b = Builder(); elliptical_torus(b, 1.098, 0.124, 0.094, 0, 0.003, 0.015, nu=52, nv=14)  # tucks under the jacket, visible in the front opening
     finish("Belt", b, belt_m)
     b = Builder(); superellipsoid(b, (0, 0.112, 1.098), (0.026, 0.008, 0.018), exp=0.7, nu=16, nv=12)
     finish("BeltBuckle", b, gold)
     for sgn in (1, -1):
-        for lx, ly in ((0.075, 0.098), (-0.075, 0.098)):
+        for lx, ly in ((0.075, 0.082), (-0.075, 0.082)):
             if lx * sgn < 0: continue
             b = Builder(); superellipsoid(b, (lx, ly, 1.098), (0.011, 0.007, 0.026), exp=0.7, nu=12, nv=10)
             finish("BeltLoop", b, belt_m)

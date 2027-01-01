@@ -57,7 +57,13 @@ python3 -m http.server 8080 --bind 0.0.0.0
   внешних текстур нет — открывается в Blender/Unity/Unreal/Three.js и любом GLB-вьюере.
 - [`models/human_clothed.blend`](models/human_clothed.blend) — исходник Blender, можно крутить/перекрашивать.
 - [`models/preview_front.png`](models/preview_front.png) / [`models/preview_3q.png`](models/preview_3q.png) — рендеры.
-- [`tools/build_human_blender.py`](tools/build_human_blender.py) — генератор модели
+- [`models/human_detailed.glb`](models/human_detailed.glb) — **«скульптурная» версия**:
+  куртка, джинсы, голова с носом и ушами, волосы и кисть руки слиты воксельным ремешем
+  в единые непрерывные поверхности (без швов из примитивов), остальное — сабдивом.
+  136k вершин / 271k треугольников, GLB 5.1 MB. Исходник: `models/human_detailed.blend`,
+  генератор: [`tools/build_human_detailed.py`](tools/build_human_detailed.py),
+  рендеры: `models/detailed_preview_{front,3q,back}.png`.
+- [`tools/build_human_blender.py`](tools/build_human_blender.py) — генератор базовой модели
   (лофты торса, конечности-трубки по Catmull-Rom, голова с челюстью и скулами, раскрытая
   куртка с подкладкой, джинсы, ремень, сумка через плечо, часы, волосы прядями, лицо с глазами/бровями).
   Пересборка: `pip install bpy==4.2.0` в venv → `python tools/build_human_blender.py`
